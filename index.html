@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d16">
+  <meta name="description" content="Poznaj szyfr Cezara i zaszyfruj własną wiadomość w interaktywnym, bezpłatnym narzędziu edukacyjnym.">
+  <title>Szyfr Cezara — tajemnica ukryta w literach</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Nawigacja główna">
+      <a class="brand" href="#top" aria-label="Szyfr Cezara — strona główna">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>ARS <span class="brand-light">CRYPTA</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#historia">Historia</a>
+        <a href="#zasada">Jak to działa</a>
+        <a href="#quiz">Quiz</a>
+      </div>
+      <a class="nav-cta" href="#szyfrator">Otwórz szyfrator <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> TAJEMNICA ZAKLĘTA W LITERACH</p>
+        <h1 id="hero-title">SZYFR<br><span>CEZARA</span></h1>
+        <p class="hero-lede">Jedna z najstarszych metod ukrywania wiadomości. Przesuń alfabet i odkryj, jak prosta zmiana potrafi zamienić zwykłe słowa w tajny przekaz.</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href="#szyfrator">Rozpocznij szyfrowanie <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#historia">Poznaj historię <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-note"><span class="status-dot" aria-hidden="true"></span> Działa lokalnie w Twojej przeglądarce</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="sun-disc"><span>Ⅲ</span></div>
+        <div class="hero-glyph glyph-a">A</div>
+        <div class="hero-glyph glyph-b">D</div>
+        <div class="hero-glyph glyph-c">✳</div>
+        <div class="art-caption"><span>ROMA · 0049 P.N.E.</span><span>SHIFT + III</span></div>
+      </div>
+      <div class="hero-bottom" aria-hidden="true">
+        <span>01 — POZNAJ ZASADĘ</span>
+        <span class="hero-rule"></span>
+        <span>PRZESUŃ. ZASZYFRUJ. ODKRYJ.</span>
+      </div>
+    </section>
+
+    <section class="section history-section" id="historia" aria-labelledby="history-title">
+      <div class="wrap history-grid">
+        <div class="section-intro">
+          <p class="eyebrow">01 / KILKA SŁÓW HISTORII</p>
+          <h2 id="history-title">Wiadomość,<br>która przetrwała<br><em>tysiące lat.</em></h2>
+        </div>
+        <div class="history-copy">
+          <p class="large-copy">Juliusz Cezar używał prostego przesunięcia liter, by przekazywać rozkazy swoim dowódcom.</p>
+          <p>Każdą literę zastępował tą, która znajdowała się o kilka miejsc dalej w alfabecie. Przy przesunięciu o trzy: A stawało się D, B — E, a gdy alfabet się kończył, wracało się do jego początku.</p>
+          <div class="history-facts">
+            <article class="fact-card">
+              <span class="fact-number">03</span>
+              <span class="fact-label">miejsca przesunięcia<br>używane przez Cezara</span>
+            </article>
+            <article class="fact-card">
+              <span class="fact-number">26</span>
+              <span class="fact-label">liter w alfabecie<br>łacińskim</span>
+            </article>
+            <article class="fact-card">
+              <span class="fact-number">25</span>
+              <span class="fact-label">możliwych<br>przesunięć</span>
+            </article>
+          </div>
+          <p class="history-footnote"><span aria-hidden="true">✳</span> To szyfr podstawieniowy — każda litera ma jeden stały zamiennik. Łatwy do nauki, ale dziś niezabezpieczający tajnych informacji.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cipher-section" id="szyfrator" aria-labelledby="cipher-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 / TWOJE TAJNE WIADOMOŚCI</p>
+            <h2 id="cipher-title">Szyfrator <em>Cezara</em></h2>
+          </div>
+          <p>Wpisz wiadomość, wybierz przesunięcie<br>i zaszyfruj ją jednym kliknięciem.</p>
+        </div>
+        <div class="cipher-card">
+          <div class="cipher-form">
+            <label class="field-label" for="message">TWOJA WIADOMOŚĆ</label>
+            <textarea id="message" rows="4" placeholder="Wpisz tekst do zaszyfrowania…" spellcheck="false"></textarea>
+            <div class="shift-control">
+              <div class="shift-heading">
+                <label class="field-label" for="shift">PRZESUNIĘCIE</label>
+                <span class="shift-value"><output id="shift-value" for="shift">3</output><span> / 25</span></span>
+              </div>
+              <input id="shift" type="range" min="1" max="25" value="3" aria-label="Wielkość przesunięcia, od 1 do 25">
+              <div class="range-labels"><span>1 · subtelne</span><span>25 · pełny obrót</span></div>
+            </div>
+            <div class="cipher-actions">
+              <button class="button button-gold" id="encrypt" type="button">Zaszyfruj <span aria-hidden="true">→</span></button>
+              <button class="button button-outline" id="decrypt" type="button">Odszyfruj</button>
+            </div>
+          </div>
+          <div class="result-panel">
+            <div class="result-heading">
+              <label class="field-label" for="result">WYNIK</label>
+              <span class="result-lock" aria-hidden="true">✳ ZOSTAJE NA TWOIM URZĄDZENIU</span>
+            </div>
+            <textarea id="result" rows="4" placeholder="Tu pojawi się wynik…" readonly aria-live="polite" aria-label="Wynik szyfrowania lub odszyfrowania"></textarea>
+            <div class="result-actions">
+              <button class="button button-copy" id="copy" type="button" disabled><span aria-hidden="true">▣</span> Kopiuj wynik</button>
+              <button class="button button-clear" id="clear" type="button">Wyczyść</button>
+            </div>
+            <p class="polish-note"><span aria-hidden="true">i</span> Szyfrujemy litery A–Z. Polskie znaki (np. ą, ł, ź), spacje, cyfry i interpunkcja pozostają bez zmian.</p>
+          </div>
+          <div class="alphabet-panel">
+            <div class="alphabet-title">
+              <div><span class="field-label">ALFABET CEZARA</span><span class="alphabet-subtitle">Zobacz, jak przesuwają się litery</span></div>
+              <span class="alphabet-shift" id="alphabet-caption">PRZESUNIĘCIE +3</span>
+            </div>
+            <div class="alphabet-rows" aria-live="polite">
+              <span class="alphabet-label">PRZED</span><div class="alphabet-letters" id="alphabet-before" aria-label="Alfabet przed przesunięciem"></div>
+              <span class="alphabet-label">PO</span><div class="alphabet-letters" id="alphabet-after" aria-label="Alfabet po przesunięciu"></div>
+            </div>
+          </div>
+        </div>
+        <div class="example-strip">
+          <span class="example-tag">PRZYKŁAD</span>
+          <span class="example-text"><span>ALA MA KOTA</span><span class="example-arrow" aria-hidden="true">→</span><strong>DOD PD NRWD</strong></span>
+          <span class="example-shift">PRZESUNIĘCIE +3</span>
+          <button class="example-button" id="try-example" type="button">Wypróbuj <span aria-hidden="true">↗</span></button>
+          <span class="example-note">Spacje zostają na miejscu: DOD PD NRWD. „DOD PD NRW D” wymaga wejścia „ALA MA KOT A”.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section method-section" id="zasada" aria-labelledby="method-title">
+      <div class="wrap method-grid">
+        <div>
+          <p class="eyebrow">03 / PROSTA ZASADA</p>
+          <h2 id="method-title">Przesuń literę.<br><em>Odkryj wiadomość.</em></h2>
+          <p class="method-copy">Wybierz stałą liczbę kroków i zamień każdą literę na tę, która znajduje się dalej w alfabecie. Po Z wracasz do A. Aby odszyfrować wiadomość, przesuń litery w przeciwnym kierunku.</p>
+          <a class="text-link" href="#szyfrator">Spróbuj samodzielnie <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="walkthrough" aria-label="Przykład przesunięcia alfabetu o trzy miejsca">
+          <div class="walk-row"><span>PRZED</span><div><b>A</b><i>→</i><b>B</b><i>→</i><b>C</b><i>→</i><b class="target-letter">D</b></div></div>
+          <div class="walk-divider"><span>3 KROKI W PRAWO</span><span></span></div>
+          <div class="walk-row"><span>PO</span><div><b>D</b><i>→</i><b>E</b><i>→</i><b>F</b><i>→</i><b class="target-letter">G</b></div></div>
+          <div class="walk-answer"><span class="answer-symbol">A</span><span>zamienia się w</span><span class="answer-symbol answer-gold">D</span><span>przy przesunięciu o 3</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quiz-section" id="quiz" aria-labelledby="quiz-title">
+      <div class="wrap quiz-wrap">
+        <div class="quiz-heading">
+          <p class="eyebrow">04 / SPRAWDŹ SIĘ</p>
+          <h2 id="quiz-title">Masz <em>oko do szyfrów?</em></h2>
+          <p>Trzy krótkie pytania. Zobacz, co zapamiętałeś.</p>
+        </div>
+        <div class="quiz-card" id="quiz-card">
+          <div class="quiz-topline"><span id="quiz-progress">PYTANIE 1 Z 3</span><span id="quiz-score">WYNIK 0 / 3</span></div>
+          <h3 id="quiz-question">Ładowanie pytania…</h3>
+          <form id="quiz-form">
+            <fieldset id="quiz-options" class="quiz-options">
+              <legend class="visually-hidden">Wybierz odpowiedź</legend>
+            </fieldset>
+            <div class="quiz-bottom">
+              <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
+              <button id="quiz-submit" class="button button-gold" type="submit">Sprawdź odpowiedź <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✳</span><span>ARS <span class="brand-light">CRYPTA</span></span></a>
+      <p>Starożytna sztuka ukrywania wiadomości. <span>Stworzona do nauki, nie do ochrony tajemnic.</span></p>
+      <a class="back-top" href="#top">NA GÓRĘ ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
